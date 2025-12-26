@@ -1,0 +1,30 @@
+div {
+    background-color: blueviolet;
+    
+}
+button {
+    display: block;
+    margin-bottom: 20px;
+}
+#d1 {
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    margin: 25px;
+    padding: 25px;
+}
+#d2 {
+    width: 100px;
+    height: 100px;
+    background-color: green;
+    margin: 25px;
+    padding: 25px;
+    /* visibility:  hidden; */
+}
+#d3 {
+    width: 100px;
+    height: 100px;
+    background-color:rgba(255, 0, 0, 0.12);
+    margin: 25px;
+    padding: 25px;
+}

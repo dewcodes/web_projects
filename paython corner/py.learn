@@ -1,0 +1,22 @@
+print ("hello world")
+print("Hello world")
+print(5)
+print("bye")
+print(17 * 12)
+print(12 + 3)
+print(
+    "hey im a good boy and ilike to code in paython but not all the time yo yo guys"
+)
+a = complex(8, 2)
+print(a)
+b = "ayush"
+print(b)
+a1 = 123
+print(a + a1)
+a = complex(8, 2)
+list1 = [8, 2.3, [-4, 5], ["apple", "banana"]]
+print(list1)
+tuple1 = (("parrot", "sparrow"), ("lion", "tiger"))
+print(tuple1)
+dict1 = {"name": "sasuke", "age": 19, "canVote": True}
+print(dict1)

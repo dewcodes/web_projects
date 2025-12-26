@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Calisthenics Skills</title>
+
+<style>
+:root{
+    --main:#00e5ff;
+    --bg:#050505;
+    --glass:rgba(255,255,255,0.08);
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+body{
+    background:linear-gradient(120deg,#050505,#111);
+    color:white;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    position:sticky;
+    top:0;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+nav h2{color:var(--main);}
+nav a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+    font-weight:600;
+}
+nav a:hover{color:var(--main);}
+
+/* ===== HERO ===== */
+.hero{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url("images/hero.jpg");
+    background-size:cover;
+}
+.hero h1{
+    font-size:3.2rem;
+    animation:fade 2s;
+}
+.hero p{opacity:0.8;margin-top:10px;}
+.hero button{
+    margin-top:25px;
+    padding:14px 35px;
+    font-size:18px;
+    background:var(--main);
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* ===== SECTION ===== */
+section{
+    padding:70px 8%;
+}
+section h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:var(--main);
+    font-size:2.4rem;
+}
+
+/* ===== SKILL PAGE ===== */
+.skill-page{
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    margin-bottom:60px;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+    overflow:hidden;
+    animation:fadeUp 1.5s;
+}
+.skill-page img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+.skill-content{
+    padding:30px;
+}
+.skill-content h3{
+    color:var(--main);
+    font-size:1.8rem;
+}
+.skill-content ul{
+    margin:15px 0 0 20px;
+}
+.skill-content li{
+    margin:6px 0;
+    font-size:14px;
+}
+.benefits span{
+    display:inline-block;
+    margin:8px 6px 0 0;
+    padding:6px 14px;
+    border-radius:20px;
+    background:var(--main);
+    color:black;
+    font-size:12px;
+}
+
+/* ===== ROADMAP ===== */
+.roadmap{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.phase{
+    background:var(--glass);
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+    transition:0.4s;
+}
+.phase:hover{
+    transform:translateY(-10px);
+}
+.phase h3{
+    color:var(--main);
+    margin-bottom:10px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:black;
+    text-align:center;
+    padding:20px;
+    opacity:0.7;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(50px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Calisthenics Pro</h2>
+    <div>
+        <a href="#skills">Skills</a>
+        <a href="#roadmap">Roadmap</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Advanced Calisthenics</h1>
+    <p>Strength • Balance • Control</p>
+    <button onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">
+        Explore Skills
+    </button>
+</div>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+<h2>Skill Pages</h2>
+
+<div class="skill-page">
+<img src="images/handstand.jpg">
+<div class="skill-content">
+<h3>Handstand</h3>
+<p><b>How to achieve:</b></p>
+<ul>
+<li>Wall handstand holds</li>
+<li>Freestanding balance drills</li>
+<li>Finger & shoulder control</li>
+</ul>
+<div class="benefits">
+<span>Balance</span><span>Shoulder Stability</span><span>Body Control</span>
+</div>
+</div>
+</div>
+
+<div class="skill-page">
+<img src="images/handstand-pushup.jpg">
+<div class="skill-content">
+<h3>Handstand Push-Up</h3>
+<ul>
+<li>Pike push-ups</li>
+<li>Wall HSPU</li>
+<li>Full range reps</li>
+</ul>
+<div class="benefits">
+<span>Shoulder Power</span><span>Strength</span>
+</div>
+</div>
+</div>
+
+<div class="skill-page">
+<img src="images/one-arm-handstand.jpg">
+<div class="skill-content">
+<h3>One Arm Handstand</h3>
+<ul>
+<li>Perfect freestanding handstand</li>
+<li>Weight shifting drills</li>
+<li>Wrist conditioning</li>
+</ul>
+<div class="benefits">
+<span>Extreme Balance</span><span>Unilateral Strength</span>
+</div>
+</div>
+</div>
+
+<div class="skill-page">
+<img src="images/planche.jpg">
+<div class="skill-content">
+<h3>Planche</h3>
+<ul>
+<li>Planche leans</li>
+<li>Tuck → Straddle</li>
+<li>Full planche hold</li>
+</ul>
+<div class="benefits">
+<span>Shoulders</span><span>Core</span><span>Straight Arm Strength</span>
+</div>
+</div>
+</div>
+
+<div class="skill-page">
+<img src="images/front-lever.jpg">
+<div class="skill-content">
+<h3>Front Lever</h3>
+<ul>
+<li>Tuck front lever</li>
+<li>Advanced tuck / straddle</li>
+<li>Full front lever</li>
+</ul>
+<div class="benefits">
+<span>Back</span><span>Core</span><span>Pulling Strength</span>
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section id="roadmap">
+<h2>Workout Roadmap</h2>
+
+<div class="roadmap">
+
+<div class="phase">
+<h3>Beginner</h3>
+<ul>
+<li>Push-ups</li>
+<li>Pull-ups</li>
+<li>Plank</li>
+<li>Wall handstand</li>
+</ul>
+</div>
+
+<div class="phase">
+<h3>Intermediate</h3>
+<ul>
+<li>Handstand hold</li>
+<li>Pike push-ups</li>
+<li>Tuck front lever</li>
+</ul>
+</div>
+
+<div class="phase">
+<h3>Advanced</h3>
+<ul>
+<li>Handstand push-ups</li>
+<li>Straddle planche</li>
+<li>Front lever holds</li>
+</ul>
+</div>
+
+<div class="phase">
+<h3>Elite</h3>
+<ul>
+<li>One arm handstand</li>
+<li>Full planche</li>
+<li>Human flag</li>
+<li>Maltese</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2025 Calisthenics Pro | Discipline Builds Power 💪</p>
+</footer>
+
+</body>
+</html>

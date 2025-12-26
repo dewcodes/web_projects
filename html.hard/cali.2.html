@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Calisthenics</title>
+
+<style>
+:root{
+    --main:#00e5ff;
+    --dark:#0a0a0a;
+    --glass:rgba(255,255,255,0.1);
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+body{
+    background:linear-gradient(120deg,#050505,#111);
+    color:white;
+}
+
+/* ===== HEADER ===== */
+header{
+    padding:20px;
+    text-align:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+header h1{
+    color:var(--main);
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1599058917212-d750089bc07d");
+    background-size:cover;
+}
+.hero h2{
+    font-size:3rem;
+    animation:slide 2s;
+}
+.hero p{
+    margin-top:10px;
+    opacity:0.8;
+}
+.hero button{
+    margin-top:25px;
+    padding:14px 30px;
+    background:var(--main);
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+    border-radius:30px;
+}
+
+/* ===== SECTION ===== */
+section{
+    padding:60px 10%;
+}
+section h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:var(--main);
+}
+
+/* ===== SKILL CARDS ===== */
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.skill{
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+    transition:transform 0.5s;
+}
+.skill:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+.skill img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+.skill-content{
+    padding:20px;
+}
+.skill-content h3{
+    color:var(--main);
+}
+.skill-content p{
+    font-size:14px;
+    opacity:0.85;
+    margin-top:10px;
+}
+
+/* ===== STEPS ===== */
+.steps{
+    margin-top:15px;
+}
+.steps li{
+    font-size:13px;
+    margin-left:15px;
+}
+
+/* ===== BENEFITS ===== */
+.benefits{
+    margin-top:15px;
+}
+.benefits span{
+    display:inline-block;
+    margin:5px;
+    padding:6px 12px;
+    border-radius:20px;
+    background:var(--main);
+    color:black;
+    font-size:12px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:20px;
+    background:black;
+    opacity:0.7;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes slide{
+    from{transform:translateY(50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Advanced Calisthenics</h1>
+    <p>Elite Bodyweight Skills</p>
+</header>
+
+<div class="hero">
+    <h2>Master Impossible Skills</h2>
+    <p>Strength • Balance • Control</p>
+    <button onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">
+        Explore Skills
+    </button>
+</div>
+
+<section id="skills">
+<h2>Advanced Skills</h2>
+
+<div class="skills">
+
+<!-- HANDSTAND PUSH-UP -->
+<div class="skill">
+<img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1">
+<div class="skill-content">
+<h3>Handstand Push-Up</h3>
+<p>Vertical pressing strength and balance.</p>
+<ul class="steps">
+<li>Master wall handstand</li>
+<li>Build pike push-ups</li>
+<li>Progress to freestanding reps</li>
+</ul>
+<div class="benefits">
+<span>Shoulder Power</span>
+<span>Core Control</span>
+<span>Balance</span>
+</div>
+</div>
+</div>
+
+<!-- ONE ARM HANDSTAND -->
+<div class="skill">
+<img src="https://images.unsplash.com/photo-1571019613576-2b22c76fd955">
+<div class="skill-content">
+<h3>One Arm Handstand</h3>
+<p>Extreme balance and unilateral strength.</p>
+<ul class="steps">
+<li>Perfect freestanding handstand</li>
+<li>Weight shift drills</li>
+<li>Finger & wrist conditioning</li>
+</ul>
+<div class="benefits">
+<span>Body Control</span>
+<span>Wrist Strength</span>
+<span>Focus</span>
+</div>
+</div>
+</div>
+
+<!-- FRONT LEVER -->
+<div class="skill">
+<img src="https://images.unsplash.com/photo-1599058917212-d750089bc07d">
+<div class="skill-content">
+<h3>Front Lever</h3>
+<p>Full body pulling strength.</p>
+<ul class="steps">
+<li>Tuck front lever</li>
+<li>Advanced tuck / straddle</li>
+<li>Full front lever hold</li>
+</ul>
+<div class="benefits">
+<span>Back Strength</span>
+<span>Core</span>
+<span>Straight Arm Power</span>
+</div>
+</div>
+</div>
+
+<!-- PLANCHE -->
+<div class="skill">
+<img src="https://images.unsplash.com/photo-1605296867424-35fc25c921fa">
+<div class="skill-content">
+<h3>Planche</h3>
+<p>Ultimate pushing skill.</p>
+<ul class="steps">
+<li>Planche leans</li>
+<li>Tuck & straddle planche</li>
+<li>Full planche hold</li>
+</ul>
+<div class="benefits">
+<span>Shoulders</span>
+<span>Core</span>
+<span>Joint Strength</span>
+</div>
+</div>
+</div>
+
+<!-- HUMAN FLAG -->
+<div class="skill">
+<img src="https://images.unsplash.com/photo-1579758629934-03608ccdbaba">
+<div class="skill-content">
+<h3>Human Flag</h3>
+<p>Side core and grip dominance.</p>
+<ul class="steps">
+<li>Vertical flag holds</li>
+<li>Tucked flag</li>
+<li>Full horizontal flag</li>
+</ul>
+<div class="benefits">
+<span>Obliques</span>
+<span>Grip</span>
+<span>Shoulder Stability</span>
+</div>
+</div>
+</div>
+
+<!-- MALTESE -->
+<div class="skill">
+<img src="https://images.unsplash.com/photo-1594381898411-846e7d193883">
+<div class="skill-content">
+<h3>Maltese</h3>
+<p>One of the hardest calisthenics skills.</p>
+<ul class="steps">
+<li>Strong planche base</li>
+<li>Wide arm strength</li>
+<li>Ring & isometric training</li>
+</ul>
+<div class="benefits">
+<span>Elite Strength</span>
+<span>Joint Conditioning</span>
+<span>Gymnast Power</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2025 Advanced Calisthenics | Discipline Creates Power 💪</p>
+</footer>
+
+</body>
+</html>

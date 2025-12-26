@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calisthenics Basics</title>
+
+<style>
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    background:#f2f2f2;
+    color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#000;
+    color:#fff;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:90vh;
+    background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1599058917212-d750089bc07d");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:fadeIn 2s;
+}
+.hero h1{
+    font-size:3rem;
+}
+.hero button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    background:#ff9800;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:40px 20px;
+    text-align:center;
+}
+h2{
+    margin-bottom:20px;
+}
+
+/* ===== EXERCISE CARDS ===== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    transition:transform 0.3s;
+}
+.card:hover{
+    transform:scale(1.05);
+}
+.img{
+    height:150px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+.pushup{background:linear-gradient(#000,#444);}
+.pullup{background:linear-gradient(#111,#555);}
+.squat{background:linear-gradient(#222,#666);}
+.plank{background:linear-gradient(#333,#777);}
+
+/* ===== TIMER ===== */
+.timer{
+    background:#000;
+    color:white;
+    padding:30px;
+    border-radius:10px;
+}
+.timer h3{
+    font-size:2rem;
+}
+.timer button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    background:#ff9800;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* ===== BENEFITS ===== */
+.benefits li{
+    list-style:none;
+    margin:10px auto;
+    padding:10px;
+    background:#ff9800;
+    width:80%;
+    color:white;
+    border-radius:5px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#000;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+    .hero h1{font-size:2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>Calisthenics</h2>
+        <div>
+            <a href="#exercises">Exercises</a>
+            <a href="#timer">Timer</a>
+            <a href="#benefits">Benefits</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Calisthenics Basics</h1>
+    <p>Train Anywhere • No Gym Needed</p>
+    <button onclick="scrollToExercises()">Start Workout</button>
+</div>
+
+<!-- EXERCISES -->
+<section id="exercises">
+    <h2>Basic Exercises</h2>
+    <div class="cards">
+        <div class="card">
+            <div class="img pushup"></div>
+            <h3>Push-ups</h3>
+            <p>Chest, shoulders & arms</p>
+        </div>
+        <div class="card">
+            <div class="img pullup"></div>
+            <h3>Pull-ups</h3>
+            <p>Back & biceps strength</p>
+        </div>
+        <div class="card">
+            <div class="img squat"></div>
+            <h3>Squats</h3>
+            <p>Leg & glutes power</p>
+        </div>
+        <div class="card">
+            <div class="img plank"></div>
+            <h3>Plank</h3>
+            <p>Core stability</p>
+        </div>
+    </div>
+</section>
+
+<!-- TIMER -->
+<section id="timer">
+    <h2>Workout Timer</h2>
+    <div class="timer">
+        <h3 id="time">30</h3>
+        <button onclick="startTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+    <h2>Why Calisthenics?</h2>
+    <ul class="benefits">
+        <li>No equipment needed</li>
+        <li>Improves flexibility</li>
+        <li>Builds real strength</li>
+        <li>Low injury risk</li>
+    </ul>
+</section>
+
+<footer>
+    <p>© 2025 Calisthenics Basics | Stay Strong 💪</p>
+</footer>
+
+<script>
+let time = 30;
+let interval;
+
+function startTimer(){
+    clearInterval(interval);
+    interval = setInterval(()=>{
+        if(time > 0){
+            time--;
+            document.getElementById("time").innerText = time;
+        }
+    },1000);
+}
+
+function resetTimer(){
+    clearInterval(interval);
+    time = 30;
+    document.getElementById("time").innerText = time;
+}
+
+function scrollToExercises(){
+    document.getElementById("exercises").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
